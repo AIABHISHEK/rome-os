@@ -35,8 +35,6 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { AppStoreSheet } from "@/components/AppStoreSheet";
-import { APP_STORE_BROWSE_URL } from "@/lib/app-store-url";
-import { isElectronShell } from "@/lib/electron-shell";
 import { saveSetting } from "@/lib/chat-api";
 import { useApps, useInvalidateApps } from "@/hooks/use-apps";
 import { useNewApps } from "@/hooks/use-new-apps";
@@ -229,7 +227,6 @@ export function AppGrid({ headerControlsHost, collapsed, onSearch }: AppGridProp
   // empty `newAppIds` before the "Add section" renders — so the "New" badges
   // read from this frozen set, kept stable for the whole edit session.
   const [newlyShownIds, setNewlyShownIds] = useState<Set<string>>(new Set());
-  const [storeOpen, setStoreOpen] = useState(false);
   const invalidateSettings = useInvalidateSettings();
   const invalidateApps = useInvalidateApps();
 
@@ -327,24 +324,14 @@ export function AppGrid({ headerControlsHost, collapsed, onSearch }: AppGridProp
     );
   };
 
-  // The App Store lives on Rome Cloud. A browser opens it in a new tab, which
-  // is what a tab is for. The Mac app has no tabs, and its shell hands every
-  // new-window request to the system browser — so there the same anchor lands
-  // the user in Safari, outside their Rome session. Only the desktop swaps to
-  // the embedded sheet; the browser keeps the anchor.
-  const inDesktopApp = isElectronShell();
-  // Held here rather than at either call site: the rail and the wide sidebar
-  // return separately, and both need it.
-  const storeSheet = inDesktopApp ? (
+  const storeSheet = (
     <AppStoreSheet
-      open={storeOpen}
-      onClose={() => setStoreOpen(false)}
       onInstalled={() => {
         void invalidateApps.list();
         void invalidateApps.updates();
       }}
     />
-  ) : null;
+  );
 
   if (collapsed) {
     return (
@@ -355,35 +342,6 @@ export function AppGrid({ headerControlsHost, collapsed, onSearch }: AppGridProp
               const entry = builtinMap.get(pin.id);
               if (!entry) return null;
               const label = t(entry.labelKey);
-              if (entry.id === "store") {
-                return (
-                  <Tooltip key={`builtin-${pin.id}`}>
-                    <TooltipTrigger asChild>
-                      {inDesktopApp ? (
-                        <button
-                          type="button"
-                          onClick={() => setStoreOpen(true)}
-                          aria-label={label}
-                          className={`${RAIL_LINK_CLASS} ${RAIL_IDLE_CLASS}`}
-                        >
-                          {renderBuiltinIcon(entry)}
-                        </button>
-                      ) : (
-                        <a
-                          href={APP_STORE_BROWSE_URL}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label={label}
-                          className={`${RAIL_LINK_CLASS} ${RAIL_IDLE_CLASS}`}
-                        >
-                          {renderBuiltinIcon(entry)}
-                        </a>
-                      )}
-                    </TooltipTrigger>
-                    <TooltipContent side="right">{label}</TooltipContent>
-                  </Tooltip>
-                );
-              }
               const active = isEntryActive(location.pathname, entry.href);
               return (
                 <Tooltip key={`builtin-${pin.id}`}>
@@ -642,32 +600,6 @@ export function AppGrid({ headerControlsHost, collapsed, onSearch }: AppGridProp
             if (pin.type === "builtin") {
               const entry = builtinMap.get(pin.id);
               if (!entry) return null;
-              if (entry.id === "store") {
-                return inDesktopApp ? (
-                  <button
-                    key={`builtin-${pin.id}`}
-                    type="button"
-                    onClick={() => setStoreOpen(true)}
-                    title={t(entry.labelKey)}
-                    className={`${LINK_CLASS} hover:bg-surface-hover`}
-                  >
-                    {renderBuiltinIcon(entry)}
-                    <span className="flex-1 truncate">{t(entry.labelKey)}</span>
-                  </button>
-                ) : (
-                  <a
-                    key={`builtin-${pin.id}`}
-                    href={APP_STORE_BROWSE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title={t(entry.labelKey)}
-                    className={`${LINK_CLASS} hover:bg-surface-hover`}
-                  >
-                    {renderBuiltinIcon(entry)}
-                    <span className="flex-1 truncate">{t(entry.labelKey)}</span>
-                  </a>
-                );
-              }
               const active = isEntryActive(location.pathname, entry.href);
               return (
                 <Link

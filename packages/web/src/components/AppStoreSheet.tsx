@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import type { AppRemixStoreIntent } from "@rome/api-types/apps";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
@@ -26,10 +26,10 @@ function isInstallRequest(value: unknown): value is InstallRequestMessage {
 }
 
 export interface AppStoreSheetProps {
-  open: boolean;
-  onClose: () => void;
+  open?: boolean;
+  onClose?: () => void;
   /** Called after a successful install so the caller can refresh its app list. */
-  onInstalled: () => void;
+  onInstalled?: () => void;
   /** Full URL to embed. Defaults to the store browse root; quick entries pass a
    *  specific listing URL to land directly on an app. */
   src?: string;
@@ -43,6 +43,24 @@ export interface AppStoreSheetProps {
 export function AppStoreSheet({ open, onClose, onInstalled, src }: AppStoreSheetProps) {
   const { t } = useTranslation("apps");
   const navigate = useNavigate();
+  const location = useLocation();
+  const [searchParams] = useSearchParams();
+
+  const isStoreRoute =
+    location.pathname === "/apps/store" || location.pathname.startsWith("/apps/store");
+  const isOpen = open ?? isStoreRoute;
+  const paramUrl = searchParams.get("url") ?? searchParams.get("src") ?? undefined;
+  const effectiveSrc = src ?? paramUrl ?? APP_STORE_BROWSE_URL;
+
+  const handleClose = useCallback(() => {
+    if (onClose) {
+      onClose();
+    }
+    if (isStoreRoute) {
+      navigate(-1);
+    }
+  }, [onClose, isStoreRoute, navigate]);
+
   const iframe = useRef<HTMLIFrameElement>(null);
   const requestActive = useRef(false);
   const [remix, setRemix] = useState<AppRemixStoreIntent | null>(null);
@@ -54,7 +72,7 @@ export function AppStoreSheet({ open, onClose, onInstalled, src }: AppStoreSheet
   }, [pending, remix]);
 
   useEffect(() => {
-    if (!open) return;
+    if (!isOpen) return;
     function onMessage(event: MessageEvent) {
       if (
         event.source !== iframe.current?.contentWindow ||
@@ -74,28 +92,28 @@ export function AppStoreSheet({ open, onClose, onInstalled, src }: AppStoreSheet
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
-  }, [open]);
+  }, [isOpen]);
 
   // Drop any pending confirm when the whole panel closes.
   useEffect(() => {
-    if (!open) {
+    if (!isOpen) {
       setPending(null);
       setRemix(null);
     }
-  }, [open]);
+  }, [isOpen]);
 
   const handleInstalled = useCallback(
     (name: string) => {
       toast.success(t("installed.installSuccess", { name }));
       setPending(null);
-      onInstalled();
+      onInstalled?.();
     },
     [onInstalled, t],
   );
 
   return (
     <>
-      <Sheet open={open} onClose={onClose} ariaLabel={t("header.appStore")}>
+      <Sheet open={isOpen} onClose={handleClose} ariaLabel={t("header.appStore")}>
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <div>
             <SheetTitle className="text-title text-foreground">{t("header.appStore")}</SheetTitle>
@@ -104,7 +122,7 @@ export function AppStoreSheet({ open, onClose, onInstalled, src }: AppStoreSheet
           <IconButton
             size="sm"
             label={t("install.cancel")}
-            onClick={onClose}
+            onClick={handleClose}
             icon={<X aria-hidden />}
           />
         </div>
@@ -112,7 +130,7 @@ export function AppStoreSheet({ open, onClose, onInstalled, src }: AppStoreSheet
         <iframe
           ref={iframe}
           title={t("header.appStore")}
-          src={src ?? APP_STORE_BROWSE_URL}
+          src={effectiveSrc}
           className="min-h-0 w-full flex-1 border-0 bg-background"
         />
       </Sheet>
@@ -153,7 +171,7 @@ export function AppStoreSheet({ open, onClose, onInstalled, src }: AppStoreSheet
               onCancel={() => setRemix(null)}
               onConfirm={(pin) => {
                 setRemix(null);
-                onClose();
+                handleClose();
                 navigate("/chat", {
                   state: {
                     skill: APP_REMIX_SKILL,

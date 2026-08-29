@@ -177,10 +177,6 @@ export function ChatComponent({
     [setSessionPinned],
   );
 
-  // Full URL the App Store sheet embeds when an app-store quick entry is picked;
-  // null keeps the sheet closed.
-  const [appStoreSrc, setAppStoreSrc] = useState<string | null>(null);
-
   const handleActivateQuickEntry = useCallback(
     (entry: QuickEntry) => {
       switch (entry.type) {
@@ -197,7 +193,7 @@ export function ChatComponent({
           return;
         }
         case "app-store":
-          setAppStoreSrc(entry.url);
+          navigate(`/apps/store?url=${encodeURIComponent(entry.url)}`);
           return;
         case "link":
           if (entry.target === "external") {
@@ -379,14 +375,7 @@ export function ChatComponent({
           />
         }
       />
-      <AppStoreSheet
-        open={appStoreSrc !== null}
-        src={appStoreSrc ?? undefined}
-        onClose={() => setAppStoreSrc(null)}
-        // No app list to refresh from the chat empty state; closing the sheet
-        // after install is enough.
-        onInstalled={() => setAppStoreSrc(null)}
-      />
+      <AppStoreSheet />
     </div>
   );
 }
