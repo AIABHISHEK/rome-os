@@ -1,0 +1,164 @@
+{
+  "page": {
+    "subtitle": "有新动态的人，最新的排在前面。搜索可覆盖 Rome 认识的所有人。",
+    "loading": "加载中…",
+    "emptyTitle": "暂无新动态",
+    "emptyHint": "任何给你发消息的人都会出现在这里，等待你安置。",
+    "emptyForSearch": "没有符合搜索条件的人",
+    "loadMore": "显示更多"
+  },
+  "header": {
+    "refresh": "刷新"
+  },
+  "search": {
+    "label": "搜索人物",
+    "placeholder": "搜索姓名、号码、账号…"
+  },
+  "timeAgo": {
+    "justNow": "刚刚",
+    "minutes": "{{count}} 分钟前",
+    "hours": "{{count}} 小时前",
+    "days": "{{count}} 天前"
+  },
+  "levels": {
+    "unknown": "未知",
+    "guardian": "守护者",
+    "innerCircle": "核心圈",
+    "acquaintance": "熟人",
+    "other": "其他",
+    "stranger": "陌生人"
+  },
+  "levelHints": {
+    "innerCircle": "Rome 畅所欲言，及时转达",
+    "acquaintance": "Rome 会回应，但行动前会先确认",
+    "other": "认识，但保持距离",
+    "stranger": "Rome 不予理会 — 随时可以撤回"
+  },
+  "channels": {
+    "telegram": "Telegram",
+    "whatsapp": "WhatsApp",
+    "discord": "Discord",
+    "webchat": "网页聊天",
+    "linkedin": "领英"
+  },
+  "filters": {
+    "groupLabel": "按亲密度筛选人物",
+    "all": "全部"
+  },
+  "row": {
+    "messageCount_one": "{{count}} 条消息",
+    "messageCount_other": "{{count}} 条消息",
+    "noPreview": "这条没有文字内容",
+    "noActivity": "暂无动态"
+  },
+  "guardian": {
+    "meta": "这是你本人，拥有所有界面的完整权限。"
+  },
+  "actions": {
+    "select": "选择 {{name}}",
+    "rowMenu": "{{name}} 的操作",
+    "moveTo": "移动到",
+    "mergeInto": "合并到另一位人物…",
+    "cancel": "取消",
+    "open": "打开 {{name}}",
+    "close": "关闭",
+    "create": "创建",
+    "link": "关联",
+    "markStranger": "视为陌生人",
+    "createProfile": "创建资料",
+    "creating": "创建中…",
+    "linkSubmit": "关联",
+    "linking": "关联中…",
+    "markingStranger": "标记中…",
+    "restore": "恢复",
+    "restoring": "恢复中…",
+    "transfer": "移到这里"
+  },
+  "bulk": {
+    "selected": "已选择",
+    "moveSelection": "将所选移动到",
+    "moveTo": "移动到…",
+    "mergeIntoOne": "合并为一位人物…",
+    "clear": "清除",
+    "noCommonTarget": "没有适用于全部所选的移动"
+  },
+  "merge": {
+    "title": "合并到另一位人物",
+    "description": "他们的渠道会转移到你选择的人物名下，重复的条目将被移除。",
+    "selectLabel": "要合并到的人物",
+    "confirm": "合并",
+    "searchPlaceholder": "按姓名、电话或账号搜索",
+    "noCandidates": "没有符合该搜索的人。"
+  },
+  "errors": {
+    "requestFailed": "出了点问题，更改未保存。",
+    "changeFailedTitle": "更改保存失败",
+    "network": "无法连接服务器，请检查网络后重试。",
+    "loadFailedTitle": "加载失败",
+    "loadFailedFallback": "出了点问题。请检查网络连接后重试。",
+    "retry": "重试",
+    "messagesFailed": "消息加载失败"
+  },
+  "whatsapp": {
+    "send": "发送",
+    "notConnected": "WhatsApp 未连接 — 请在设置中关联后再发送。"
+  },
+  "views": {
+    "label": "视图",
+    "latest": "最新",
+    "directory": "名录"
+  },
+  "stream": {
+    "hint": "每人一行 · 最新在前",
+    "searchHint": "正在搜索 Rome 认识的所有人，包括从未联系过的联系人"
+  },
+  "detail": {
+    "back": "人物",
+    "bond": "亲密度",
+    "linkAccount": "关联账号…",
+    "timeline": "时间线",
+    "timelineEmpty": "各个渠道都还没有任何往来。",
+    "loadOlder": "加载更早",
+    "outboundPrefix": "你：",
+    "sendVia": "发送渠道",
+    "channelReadOnly": "{{channel}}（只读）",
+    "composerLabel": "消息内容",
+    "composerPlaceholder": "给 {{name}} 发消息…",
+    "missingTitle": "找不到这个人",
+    "missingBody": "该人物可能已被合并到其他人名下。返回人物页面即可找到他们。",
+    "linkDescription": "你选择的账号将归属到此人名下，其历史记录也会并入这条时间线。",
+    "noAccounts": "暂无账号"
+  },
+  "timeline": {
+    "today": "今天",
+    "yesterday": "昨天"
+  },
+  "createForm": {
+    "nameLabel": "姓名",
+    "bondLevelLabel": "亲密度"
+  },
+  "linkForm": {
+    "label": "关联到已有人物",
+    "selectPlaceholder": "选择一位人物…"
+  },
+  "placeMenu": {
+    "create": "创建资料…",
+    "link": "关联到人物…"
+  },
+  "linkPicker": {
+    "columns": {
+      "channel": "渠道",
+      "name": "名称",
+      "handle": "账号",
+      "heldBy": "当前归属"
+    }
+  },
+  "strangerConfirm": {
+    "title": "将 {{name}} 视为陌生人？",
+    "description": "Rome 将把来自 {{name}} 的消息视为陌生人发送，他们也不再出现在{{section}}中。你可以在“陌生人”视图中恢复。"
+  },
+  "transfer": {
+    "title": "移动这个账号？",
+    "description": "{{account}} 目前解析到 {{owner}}。移动后其上的所有消息都会重新归属，{{owner}} 仍保留其余账号。"
+  }
+}
