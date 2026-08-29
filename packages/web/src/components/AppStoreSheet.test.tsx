@@ -85,3 +85,43 @@ it("ignores messages when the Store sheet is closed", () => {
   fireEvent(window, message());
   expect(fetch).not.toHaveBeenCalled();
 });
+
+it("shows the App Store sheet when rendering at the store URL in a fresh session", () => {
+  render(
+    <MemoryRouter initialEntries={["/apps/store"]}>
+      <AppStoreSheet />
+      <Location />
+    </MemoryRouter>,
+  );
+
+  const iframe = document.querySelector("iframe");
+  expect(iframe).not.toBeNull();
+  expect(iframe?.getAttribute("src")).toBe("https://store.example/store");
+});
+
+it("renders the sheet with specific source src when store URL carries a listing deep link", () => {
+  const listingUrl = "https://store.example/store/listings/@alice/calendar";
+  render(
+    <MemoryRouter initialEntries={[`/apps/store?url=${encodeURIComponent(listingUrl)}`]}>
+      <AppStoreSheet />
+      <Location />
+    </MemoryRouter>,
+  );
+
+  const iframe = document.querySelector("iframe");
+  expect(iframe).not.toBeNull();
+  expect(iframe?.getAttribute("src")).toBe(listingUrl);
+});
+
+it("closes the sheet and navigates back when cancel button is clicked", () => {
+  render(
+    <MemoryRouter initialEntries={["/apps", "/apps/store"]} initialIndex={1}>
+      <AppStoreSheet />
+      <Location />
+    </MemoryRouter>,
+  );
+
+  expect(document.querySelector("iframe")).not.toBeNull();
+  fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+  expect(JSON.parse(screen.getByTestId("location").textContent ?? "{}").pathname).toBe("/apps");
+});

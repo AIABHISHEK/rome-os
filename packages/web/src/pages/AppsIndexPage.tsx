@@ -281,7 +281,6 @@ export default function AppsIndexPage() {
   // its id, and (for built-ins) its description — the same things a user reads
   // on the card. Empty query means "show everything".
   const [query, setQuery] = useState("");
-  const [storeOpen, setStoreOpen] = useState(false);
   const [remixTarget, setRemixTarget] = useState<InstalledAppCard | null>(null);
   const { isPinned, togglePin } = useSidebarPins();
 
@@ -343,11 +342,7 @@ export default function AppsIndexPage() {
       <AppTile
         key={`builtin:${entry.id}`}
         ariaLabel={label}
-        clickTarget={
-          entry.id === "store"
-            ? { type: "action", onClick: () => setStoreOpen(true) }
-            : { type: "link", href: entry.href }
-        }
+        clickTarget={{ type: "link", href: entry.href }}
         menuLabel={t("installed.moreActionsAria", { name: label })}
         menu={
           <DropdownMenuItem
@@ -530,7 +525,12 @@ export default function AppsIndexPage() {
                     ? t("installed.updateAllUpdating")
                     : t("installed.updateAll")}
                 </Button>
-                <Button type="button" variant="ghost" size="sm" onClick={() => setStoreOpen(true)}>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => navigate("/apps/store")}
+                >
                   {t("header.appStore")}
                 </Button>
               </div>
@@ -639,7 +639,7 @@ export default function AppsIndexPage() {
                         <GhostTile
                           icon={<Store className="h-6 w-6 sm:h-7 sm:w-7" />}
                           label={t("sections.appstore.browseStore")}
-                          onClick={() => setStoreOpen(true)}
+                          onClick={() => navigate("/apps/store")}
                         />
                       )}
                     </div>
@@ -664,8 +664,6 @@ export default function AppsIndexPage() {
           <AppRemixDialog app={remixTarget} onClose={closeRemixDialog} />
 
           <AppStoreSheet
-            open={storeOpen}
-            onClose={() => setStoreOpen(false)}
             onInstalled={() => {
               void invalidateApps.list();
               void invalidateApps.updates();
